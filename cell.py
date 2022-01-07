@@ -1,5 +1,5 @@
 import pygame
-
+from constants import COLOR_CURRENT_CELL, COLOR_INACTIVE_CELL
 
 class Cell:
     def __init__(self, i, j, w):
@@ -13,14 +13,14 @@ class Cell:
         self.current = False
         self.lines = [True, True]  # 0 - down, 1 - right
 
-    def draw(self, surface, screen):
+    def draw(self, surface):
         x = self.i * self.w
         y = self.j * self.w
 
         if self.visited:
-            self.color = (51, 51, 51)
+            self.color = COLOR_INACTIVE_CELL
         if self.current:
-            self.color = (127, 127, 127)
+            self.color = COLOR_CURRENT_CELL
         pygame.draw.rect(surface, self.color, pygame.Rect(x, y, self.w, self.w))
         if self.lines[0]:
             pygame.draw.line(
