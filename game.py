@@ -1,5 +1,6 @@
 from maze import Maze
 from constants import COLOR_BACKGROUND
+from algorithms import Algorithms
 import pygame
 
 class Game:
@@ -12,7 +13,7 @@ class Game:
         self.size = 10
         self.width, self.height = pygame.display.get_surface().get_size()
         self.w = self.height / self.size
-        self.maze = Maze(self.w, self.size)
+        self.maze = Maze(self.w, self.size, Algorithms.EUCLIDEAN_DISTANCE)
 
     def run(self):
         while True:

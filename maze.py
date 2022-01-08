@@ -1,12 +1,20 @@
 from cell import Cell
 from numpy import random
+from algorithms import Algorithms, EuclideanAlgorithm, ManhattanAlgorithm, RandomAlgorithm
 import pygame
 
 class Maze:
-    def __init__(self, w, size):
+    def __init__(self, w, size, algorithm):
         self.a = "a"
         self.w = w
         self.size = size
+
+        if algorithm == Algorithms.RANDOM:
+            self.alg = RandomAlgorithm()
+        elif algorithm == Algorithms.MANHATTAN_DISTANCE:
+            self.alg = ManhattanAlgorithm()
+        elif algorithm == Algorithms.EUCLIDEAN_DISTANCE:
+            self.alg = EuclideanAlgorithm()
 
         self.setup()
 
@@ -22,6 +30,7 @@ class Maze:
         for c in self.unvisited_cells[self.current_cell.i]:
             self.unvisited_cells[self.current_cell.i].remove(c)
         self.maze_made = False
+        self.algorithm_completed = False
 
     def get_neighbors(self, cell_i, cell_j):
         neighbors = []
@@ -38,6 +47,30 @@ class Maze:
                 ):
                     neighbors.append(self.grid[act_i][act_j])
         return neighbors
+
+    def get_open_neighbors(self, me):
+        neighbors = self.get_neighbors(me.i, me.j)
+
+        available = []
+        left    = [ x for x in neighbors if x.i < me.i and x.j == me.j and not x.lines[1] ]
+        right   = [ x for x in neighbors if x.i > me.i and x.j == me.j and not me.lines[1]]
+        up      = [ x for x in neighbors if x.i == me.i and x.j < me.j and not x.lines[0]]
+        down    = [ x for x in neighbors if x.i == me.i and x.j > me.j and not me.lines[0]]
+
+        if left:
+            available.append(*left)
+            # print('left')
+        if right:
+            available.append(*right)
+            # print('right')
+        if up:
+            available.append(*up)
+            # print('up')
+        if down:
+            available.append(*down)
+            # print('down')
+
+        return available
 
     def tick(self):
         if not self.maze_made:
@@ -65,9 +98,17 @@ class Maze:
                 self.current_cell.current = True
             if self.current_cell == self.grid[0][0]:
                 self.grid[self.size - 1][self.size - 1].lines[0] = False
-                self.current_cell.current = False
                 self.maze_made = True
                 print("maze made")
+        elif not self.algorithm_completed:
+            next_cell = self.alg.move(self.grid, self.current_cell, self.get_open_neighbors(self.current_cell))
+            self.current_cell.current = False
+            self.current_cell = next_cell
+            self.current_cell.current = True
+
+            if self.current_cell.i == self.size - 1 and self.current_cell.j == self.size - 1:
+                print("Did it!")
+                self.algorithm_completed = True
 
     def draw(self):
         for arr in self.grid:
