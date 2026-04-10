@@ -1,6 +1,6 @@
 from cell import Cell
 from numpy import random
-from algorithms import Algorithms, EuclideanAlgorithm, ManhattanAlgorithm, RandomAlgorithm
+from algorithms import Algorithms, BFS, EuclideanAlgorithm, LeftWallFollow, ManhattanAlgorithm, RandomAlgorithm, RightWallFollow, NoneAlgorithm
 import pygame
 
 class Maze:
@@ -9,14 +9,22 @@ class Maze:
         self.w = w
         self.size = size
 
+        self.setup()
+
         if algorithm == Algorithms.RANDOM:
             self.alg = RandomAlgorithm()
         elif algorithm == Algorithms.MANHATTAN_DISTANCE:
             self.alg = ManhattanAlgorithm()
         elif algorithm == Algorithms.EUCLIDEAN_DISTANCE:
             self.alg = EuclideanAlgorithm()
-
-        self.setup()
+        elif algorithm == Algorithms.LEFT_WALL_FOLLOW:
+            self.alg = LeftWallFollow()
+        elif algorithm == Algorithms.RIGHT_WALL_FOLLOW:
+            self.alg = RightWallFollow()
+        elif algorithm == Algorithms.BFS:
+            self.alg = BFS(self.grid, self.get_open_neighbors)
+        elif algorithm == Algorithms.NONE:
+            self.alg = NoneAlgorithm()
 
     def setup(self):
         self.grid = [[Cell(j, i, self.w) for i in range(self.size)] for j in range(self.size)]

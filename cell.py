@@ -26,19 +26,19 @@ class Cell:
             pygame.draw.line(
                 surface,
                 (255, 255, 255),
-                (x, y + self.w - 1),
-                (x + self.w, y + self.w - 1),
+                (x, y + self.w),
+                (x + self.w, y + self.w),
                 4,
             )
         if self.lines[1]:
             pygame.draw.line(
                 surface,
                 (255, 255, 255),
-                (x + self.w - 1, y),
-                (x + self.w - 1, y + self.w),
+                (x + self.w, y),
+                (x + self.w, y + self.w),
                 4,
             )
-        # screen.blit(self.text, (x, y))
+        # surface.blit(self.text, (x, y))
 
     def __str__(self):
         return f"Cell: i: {self.i} j: {self.j}"
